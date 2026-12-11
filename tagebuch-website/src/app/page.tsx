@@ -25,7 +25,7 @@ export default function Startseite() {
                   <span className="nummer">Tag {tag.nummer}</span>
                   <span className="datum">{formatiereDatum(tag.datum)}</span>
                   <span className="pfeil" aria-hidden>
-                    →
+                    ▸
                   </span>
                 </Link>
               </li>
