@@ -9,7 +9,9 @@ import {
 } from "@/lib/tagebuch";
 
 // Für jede vorhandene .md-Datei wird eine Seite erzeugt.
-// Tage ohne Datei ergeben über notFound() eine 404-Seite.
+// Tage ohne Datei ergeben eine 404-Seite.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return vorhandeneEintraege().map((datum) => ({ datum }));
 }
