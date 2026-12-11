@@ -9,7 +9,9 @@ import {
 } from "@/lib/tagebuch";
 
 // Für jede vorhandene .md-Datei wird eine Seite erzeugt.
-// Tage ohne Datei ergeben über notFound() eine 404-Seite.
+// Tage ohne Datei ergeben eine 404-Seite.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return vorhandeneEintraege().map((datum) => ({ datum }));
 }
@@ -29,7 +31,7 @@ export default async function TagSeite({ params }: PageProps<"/tag/[datum]">) {
   return (
     <article>
       <Link href="/" className="zurueck">
-        ← Zum Verzeichnis
+        ◂ Zum Verzeichnis
       </Link>
 
       <header className="eintrag-kopf">
@@ -46,7 +48,7 @@ export default async function TagSeite({ params }: PageProps<"/tag/[datum]">) {
       <nav className="blaettern" aria-label="Zwischen Tagen blättern">
         {eintrag.vorheriger ? (
           <Link href={`/tag/${eintrag.vorheriger}`} className="button">
-            <span className="richtung">← Vorheriger Tag</span>
+            <span className="richtung">◂ Vorheriger Tag</span>
             <span className="ziel">
               {formatiereDatum(eintrag.vorheriger, false)}
             </span>
@@ -59,7 +61,7 @@ export default async function TagSeite({ params }: PageProps<"/tag/[datum]">) {
             href={`/tag/${eintrag.naechster}`}
             className="button rechts"
           >
-            <span className="richtung">Nächster Tag →</span>
+            <span className="richtung">Nächster Tag ▸</span>
             <span className="ziel">
               {formatiereDatum(eintrag.naechster, false)}
             </span>

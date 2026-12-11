@@ -2,6 +2,10 @@
 
 Next.js-Website für das **7-Tage-Entwicklertagebuch** (Start: 10.12.2026).
 
+**Live:** https://sabrina1809.github.io/mein-lerntagebuch/
+
+Bei jedem Push auf `main` baut der Workflow [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) die Seite und veröffentlicht sie auf GitHub Pages.
+
 ## Neuen Tagebucheintrag anlegen
 
 Lege eine Markdown-Datei im Ordner [`tagebuch/`](./tagebuch) an. Der Dateiname ist das Datum im Format `JJJJMMTT.md`, z. B.:
