@@ -6,7 +6,9 @@ const TAGEBUCH_ORDNER = path.join(process.cwd(), "tagebuch");
 
 /** Erster Tag des 7-Tage-Tagebuchs */
 const START = { jahr: 2026, monat: 12, tag: 10 };
-const ANZAHL_TAGE = 7;
+// ACHTUNG: absichtlicher Fehler zum Testen des CI-Workflows!
+// "sieben" ist ein Text, aber ANZAHL_TAGE muss eine Zahl sein.
+const ANZAHL_TAGE: number = "sieben";
 
 export type Tag = {
   /** JJJJMMTT, wird auch als URL verwendet: /tag/20261210 */
